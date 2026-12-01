@@ -1,6 +1,6 @@
 ---
 title: "California Issues Executive Order With Major Impact on AI Development"
-date: 2026-09-18
+date: 2026-11-30
 category: Signals
 author: "Sophia Dasser"
 summary: "California's executive order proposes independent audits, onsite verification, emergency shutoffs and expanded incident reporting for frontier AI developers, while President Trump's federal challenge could reshape state regulation."
