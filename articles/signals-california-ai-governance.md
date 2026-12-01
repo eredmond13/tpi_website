@@ -6,7 +6,6 @@ author: "Sophia Dasser"
 summary: "California's executive order proposes independent audits, onsite verification, emergency shutoffs and expanded incident reporting for frontier AI developers, while President Trump's federal challenge could reshape state regulation."
 hubs: ["ai-governance"]
 image: /pictures/signals/signals-california-ai-governance.jpg
-imageAlt: "Governor Gavin Newsom speaking at a podium in California"
 ---
 
 The [December executive order](https://www.paulhastings.com/insights/client-alerts/president-trump-signs-executive-order-challenging-state-ai-laws) asserting federal authority over AI regulation created a task force to sue states, ordered a review of state AI laws and authorized withholding $42 billion from states that resist. Frontier AI is a rare case of technology Washington has declared a national security priority while declining to govern it. That is the gap Gov. Gavin Newsom's order on Friday is written into.
