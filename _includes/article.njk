@@ -11,6 +11,8 @@ layout: base.njk
     <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
   </p>
 
+  {#- hideFeatureImage: true skips the image at the top of the page; the image still shows as the thumbnail in lists. #}
+  {% if not hideFeatureImage %}
   {% if image %}
   <figure class="article-feature-media">
     <img alt="{{ imageAlt or title }}" src="{{ image | url }}">
@@ -18,6 +20,7 @@ layout: base.njk
   </figure>
   {% else %}
   <div class="article-feature-media is-placeholder" aria-hidden="true"><span>{{ category }}</span></div>
+  {% endif %}
   {% endif %}
 
   {% if content %}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(window.self!==window.top)document.documentElement.classList.add("embedded")}catch(e){document.documentElement.classList.add("embedded")}</script>
+<title>Biomining and U.S. Minerals</title>
+<style>
+/* VOICE: a public policy brief — plain words, answer first, evidence after.
+   IDEA: the one-page scorecard a briefer slides across the table: five minerals, the same three questions for each.
+   PICTURE: the scorecard itself — five rows × three questions + overall role — doubling as the way into each mineral.
+   COLOUR and TYPE: Cornell red #B31B1B on white, warm greys, pale pinks; Palatino throughout, matching the BTPI deck.
+   LAYOUT: Cornell band and wordmark, answer + scorecard, then four short chapters with evidence tucked into expanders. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#18181a);--ink:light-dark(#303030,#ececec);--muted:light-dark(#4D4F53,#b4b4b8);
+--red:light-dark(#B31B1B,#e2615d);--pink:light-dark(#FCEAEA,#3a2223);--pink2:light-dark(#F2B8B8,#6e3434);
+--grey:light-dark(#F4F4F5,#242427);--rule:light-dark(#DEDEE0,#3a3a3e);--track:light-dark(#E6E6E8,#333337);
+--c3:light-dark(#B31B1B,#c94a46);--c2:light-dark(#F2B8B8,#6e3434);--c1:light-dark(#FCEAEA,#3a2223);--c0:light-dark(#EFEFF1,#2a2a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.cu{background:#B31B1B;color:#fff;text-align:center;font-size:14px;padding:5px 0}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px max(5vw,16px);border-bottom:1px solid var(--rule)}
+header.top img{height:46px;width:auto;background:#fff;border-radius:2px}
+header.top p{margin:0;color:var(--muted);font-size:15px;font-style:italic}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;margin:0 0 14px;text-wrap:balance;max-width:24ch}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:21px;margin:28px 0 8px;line-height:1.25}
+p{max-width:70ch;margin:0 0 14px}
+.sub{font-size:19px;font-style:italic;max-width:68ch;color:var(--ink)}
+.muted{color:var(--muted)}.small{font-size:14px;color:var(--muted)}
+.intro{padding-top:40px;padding-bottom:18px}
+.score{width:100%;border-collapse:separate;border-spacing:4px;margin:8px 0 6px;font-size:15.5px}
+.score th{font-size:14px;text-align:left;padding:6px 10px;color:var(--muted);font-weight:700;vertical-align:bottom}
+.score td{padding:10px 12px;vertical-align:top;line-height:1.35}
+.score td.l3{background:var(--c3);color:#fff}.score td.l2{background:var(--c2)}.score td.l1{background:var(--c1)}.score td.l0{background:var(--c0);color:var(--muted)}
+.score td.role{background:var(--grey);font-weight:700;border-left:4px solid var(--red)}
+.score td b{display:block;font-size:16px}
+.score .min button{all:unset;cursor:pointer;font-weight:700;font-size:18px;padding:8px 6px;display:block;border-radius:3px;min-height:28px}
+.score .min button:focus-visible{outline:3px solid var(--red)}
+.score tr.on td.min button{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin:4px 0 0}
+.legend i{display:inline-block;width:16px;height:12px;margin-right:6px;vertical-align:-1px}
+.gates{display:grid;grid-template-columns:130px repeat(3,minmax(0,1fr)) 210px;gap:6px;margin:10px 0 4px}
+.gh{font-size:15px;font-weight:700;color:var(--ink);padding:4px 10px 8px;line-height:1.3;align-self:end}
+.gh span{display:block;color:var(--red);font-size:13px}
+.gm button{all:unset;cursor:pointer;font-weight:700;font-size:18px;padding:12px 4px;display:block;border-radius:3px}
+.gm button:focus-visible{outline:3px solid var(--red)}
+.gm.on button{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.gc{padding:10px 12px;font-size:15px;line-height:1.35;position:relative}
+.gc b{display:block;font-size:14px;letter-spacing:.01em}
+.gc.p{background:var(--pink);border-top:4px solid var(--red)}.gc.p b{color:var(--red)}
+.gc.s{background:var(--ink);color:var(--bg);border-top:4px solid var(--ink)}
+.gc.x{border:1px dashed var(--rule);color:var(--muted)}
+.go{padding:10px 12px;font-size:15px;line-height:1.35;background:var(--grey);border-left:4px solid var(--red);font-weight:700}
+.go.win{background:var(--red);color:#fff;border-left-color:var(--red)}
+@media(max-width:760px){.gates{grid-template-columns:minmax(0,1fr);gap:0}.gh{display:none}.gm{margin-top:16px;border-top:2px solid var(--ink)}.gc,.go{margin-top:4px}.gc[data-l]::before,.go[data-l]::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;opacity:.8;margin-bottom:2px}}
+#panel{background:var(--grey);padding:20px 24px;margin:18px 0 8px;border-top:4px solid var(--red)}
+#panel h3{margin:0 0 6px}
+#panel ul{margin:8px 0 0;padding-left:20px}#panel li{margin:4px 0;max-width:75ch}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg);margin-top:28px}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;justify-content:center}}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:3px;font-size:15px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--pink);outline:none}
+section.ch{padding:48px 0 22px;border-bottom:1px solid var(--rule)}
+.num{color:var(--red);font-weight:700;font-size:15px;margin:0 0 4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0}
+.steps div{background:var(--grey);padding:16px 18px}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps p{font-size:15.5px;margin:0}
+.call{background:var(--pink);border-left:6px solid var(--red);padding:14px 18px;margin:16px 0}
+.call p{margin:0;max-width:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
+.seg button{font:inherit;font-size:15.5px;padding:10px 16px;min-height:44px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:3px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cfig{position:relative;margin:10px 0 4px}
+.chead{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;padding-bottom:6px}
+.chead div{position:relative;padding-left:50%}
+.chead p{margin:0;font-size:13.5px;font-weight:700;border-left:2px solid var(--ink);padding:0 0 2px 8px;line-height:1.3}
+.half{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--ink);z-index:2}
+.nihead{max-width:none;font-size:13.5px;font-weight:700;color:var(--muted);margin:18px 0 0;padding-top:10px;border-top:2px solid var(--ink)}
+.nifill{position:absolute;inset:0 auto 0 0;background:var(--muted);transition:width .6s ease}
+.crow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--rule)}
+.crow b{font-size:16px}
+.ctrack{position:relative;height:30px;background:var(--track)}
+.cfill{position:absolute;inset:0 auto 0 0;background:var(--red);transition:width .6s ease}
+.cgone{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--pink2) 0 4px,transparent 4px 8px);transition:all .6s ease}
+.clab{font-size:14.5px;margin-top:4px;color:var(--muted)}
+.clab b{color:var(--ink);font-size:14.5px}
+.cscale{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;font-size:13px;color:var(--muted);padding-top:4px}
+.cscale div{display:flex;justify-content:space-between}
+#cnote{font-size:16px;margin:12px 0 0}
+table.t{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0 18px}
+table.t th{background:var(--pink);text-align:left;padding:8px 10px;font-size:14.5px}
+table.t td{border-bottom:1px solid var(--rule);padding:8px 10px;vertical-align:top}
+table.t td:first-child{font-weight:700}
+details{border-top:1px solid var(--rule);padding:2px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+summary:focus-visible{outline:3px solid var(--red)}
+details>*:not(summary){margin-left:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0 16px}
+.cards div{background:var(--grey);padding:14px 16px;font-size:15.5px;border-top:4px solid var(--rule)}
+.cards div.go{border-top-color:var(--red)}.cards div.bet{border-top-color:var(--pink2)}
+.cards b{display:block;font-size:17px;margin-bottom:4px}
+.cards ul{margin:6px 0 0;padding-left:18px}
+.src{font-size:13.5px;color:var(--muted)}
+.answer{background:#B31B1B;color:#fff;padding:26px 30px;margin:28px 0 8px}
+.answer p{margin:0;font-size:20px;max-width:none}
+.answer ul{margin:14px 0 0;padding-left:22px}.answer li{margin:8px 0;font-size:17.5px;line-height:1.5;max-width:80ch}
+footer{padding:26px 0 48px}
+@media(max-width:760px){
+.score thead{display:none}.score,.score tbody,.score tr,.score td{display:block;width:100%}
+.score tr{margin:0 0 14px;border:1px solid var(--rule)}.score td{border-radius:0}
+.score td[data-l]:not(.min)::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:700;opacity:.8}
+.crow,.cscale,.chead{grid-template-columns:84px minmax(0,1fr)}
+table.t{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--muted)}.stack td:empty{display:none}}
+
+/* Embedded in a host page (e.g. the TPI website): the host supplies the header and font. */
+.embedded body{font-family:"Inter",-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;background:transparent}
+.embedded .cu,.embedded header.top{display:none}
+.embedded .wrap{padding:0}
+.embedded .intro{padding-top:0}
+.embedded nav.scroll{position:static;padding-left:0;padding-right:0;justify-content:flex-start}
+.embedded footer{padding-bottom:8px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="cu">Cornell University</div>
+<header class="top"><img src="assets/cornell-wordmark.png" alt="Cornell University"><p>Brooks Tech Policy Institute · based on the Summer 2026 biomining compendium by Siva Selvam</p></header>
+
+<div class="wrap intro">
+<h1>Biomining can help reduce U.S. dependence on China, but only for a few minerals, and not at enough scale to solve the problem by itself</h1>
+<p class="sub">Cobalt offers the clearest near-term strategic benefit. Nickel is technically viable but does little to reduce exposure to China. Rare-earth biomining remains years from scale. Gallium and germanium need other approaches.</p>
+
+<h3 style="margin-top:30px" id="scorecard">Three questions, asked of every mineral</h3>
+<p class="muted" style="font-size:16px">For biomining to reduce U.S. reliance on China, the answer to all three questions has to be yes. Each row stops at its first no. Select a mineral for the details.</p>
+<div class="gates" id="gates" role="table" aria-label="Three questions by mineral"></div>
+<div id="panel" aria-live="polite"></div>
+</div>
+
+<nav class="scroll" aria-label="Chapters"><a href="#what">1 · What is biomining?</a><a href="#where">2 · Where could it help?</a><a href="#how-much">3 · How much difference?</a><a href="#policy">4 · What should policymakers do?</a></nav>
+
+<div class="wrap">
+<section class="ch" id="what">
+<p class="num">1</p>
+<h2>What is biomining, and why might it matter?</h2>
+<p>Biomining uses microbes, or proteins made by microbes, to pull metals out of rock and waste. It doesn’t replace the mine. It replaces the <b>chemical processing</b> that turns ore into usable metal, which is the step where China has the most control.</p>
+<p>That matters because U.S. chipmaking depends on five imported minerals: gallium, germanium, rare earths, cobalt and nickel. China mines, refines or separates a large share of each. Since late 2024 it has restricted exports of several. If the U.S. could do the processing step at home, it would be less exposed to those restrictions.</p>
+<div class="steps">
+<div><b>Bioleaching · proven</b><p>Bacteria dissolve sulfide ore and release nickel and cobalt into a liquid that can be refined on site. Finland’s Terrafame mine does this at industrial scale, with about 60% lower carbon emissions than conventional production.</p></div>
+<div><b>Biooxidation · proven for gold</b><p>Microbes break down the surrounding rock so metals can be extracted by ordinary chemistry. Used commercially for gold; limited so far for chip minerals.</p></div>
+<div><b>Protein separation · lab stage</b><p>Engineered proteins grab one rare-earth element at a time, doing the sorting step that today happens mostly in China. Still at bench scale (MIT, Lawrence Livermore, Cornell’s Barstow Lab).</p></div>
+</div>
+<details><summary>How exposed is the U.S. today? (import reliance and Chinese control)</summary>
+<table class="t stack"><thead><tr><th>Mineral</th><th>Share of U.S. supply imported (2025)</th><th>China’s role</th><th>Used in chips for</th><th>Chinese export restrictions</th></tr></thead><tbody>
+<tr><td>Gallium</td><td>100%</td><td>Makes ~99% of the world’s primary gallium</td><td>GaAs and GaN chips, defense electronics</td><td>Banned Dec 2024. Ban suspended since Nov 2025, now through Jan 27, 2027; licenses still required</td></tr>
+<tr><td>Germanium</td><td>More than 50%</td><td>Leading producer and exporter</td><td>Fiber optics, infrared optics, substrates</td><td>Banned Dec 2024 (U.S. imports fell 67% in 2025). Ban suspended since Nov 2025, now through Jan 27, 2027; licenses still required</td></tr>
+<tr><td>Rare earths</td><td>67%</td><td>~69% of mining, 71% of U.S. imports, ~90%+ of separation</td><td>Magnets, phosphors, lasers</td><td>Licenses required since April 2025 for seven medium and heavy rare earths, still in force. Wider Oct 2025 controls suspended, now through Jan 10, 2027</td></tr>
+<tr><td>Cobalt</td><td>79%</td><td>Refines ~90% of the world’s cobalt (the DRC mines it)</td><td>Superalloys in chip-fab equipment</td><td>Indirect, through refining</td></tr>
+<tr><td>Nickel</td><td>~100% (excluding scrap)</td><td>Large in refining, but Indonesia dominates mining</td><td>Superalloys, plating</td><td>None</td></tr></tbody></table>
+<p class="src">Sources: USGS Mineral Commodity Summaries 2026; China Ministry of Commerce announcements (Dec 2024; Nov 2025; Nos. 58 and 59 of 2026) as reported in trade press. Export-control status as of Nov 30, 2026. Prices show the pressure: gallium rose from ~$380/kg (Jun 2024) to ~$580/kg (2025); germanium metal from $3,150/kg (Jan 2025) to $5,380/kg (Oct 2025).</p>
+</details>
+</section>
+
+<section class="ch" id="where">
+<p class="num">2</p>
+<h2>Where could biomining actually help the United States?</h2>
+<p>Biomining can actually help the U.S. reduce reliance on China where the answer to all three questions in the <a href="#scorecard" style="color:var(--red)">chart at the top of the page</a> is “yes”: Can biomining extract it? Can it produce real volume? And can that volume replace supply that China controls? Only cobalt meets all three, and only narrowly at that.</p>
+<div class="call"><p><b>Why nickel and cobalt get different verdicts:</b> A single bioleaching plant produces both metals together from the same ore. Nickel comes out in bulk, about 30% of U.S. imports, but U.S. nickel mostly comes from Canada, Norway and Australia, not China. So it adds variety, not protection. Cobalt comes out in small amounts, about 4% of imports. But it comes out already refined, skipping the Chinese refining step that controls ~90% of world supply. Small, but it is the one gain that actually reduces reliance on China.</p></div>
+<div class="call"><p><b>Why rare earths are a “later” story:</b> The U.S. already mines rare earths (Mountain Pass, California) but ships much of the ore to China to be separated. Protein-based separation could fix exactly that step. Today’s best lab result is 88% purity; chips and magnets need 99.99% or better, and pilots produce grams a week. Realistic timeline: 2033–2040 or later.</p></div>
+<div class="call"><p><b>Why gallium and germanium are a “not yet”:</b> They rarely form ore deposits of their own. They exist mostly as traces inside aluminum ore, zinc ore and coal ash, and are recovered as by-products of large smelters and power plants. Microbes have extracted both in early research on that waste, and on at least one gallium-bearing deposit, but not to a significant degree outside ongoing and preliminary research. And any biological route would depend on waste from smelting and coal burning, which the U.S. has little of.</p></div>
+<details><summary>Which U.S. projects are biomining, and which are just context?</summary>
+<h3>Biomining projects (biological extraction or separation)</h3>
+<table class="t stack"><thead><tr><th>Project</th><th>What it does</th><th>Stage and scale</th><th>Funding</th></tr></thead><tbody>
+<tr><td>Argonne + Mycocycle (IL)</td><td>Cobalt, nickel, lithium from used batteries</td><td>Pilot, 14 liters; targeting &gt;80% recovery</td><td>DOE CMEI $45M+ tranche (2026)</td></tr>
+<tr><td>Idaho National Lab (ID)</td><td>Cobalt, nickel, lithium from mining waste and e-waste</td><td>Pilot; claims &gt;95% recovery</td><td>DOE</td></tr>
+<tr><td>DARPA EMBER: LLNL / Univ. of Kentucky</td><td>Separating heavy rare earths (terbium, dysprosium)</td><td>R&amp;D; pilot target ≥700 g a week (Phase 2), 14 g a week (Phase 3 target used in scenarios)</td><td>$4.6M (Phase 2)</td></tr>
+<tr><td>DARPA EMBER: Battelle (OH) and a third team</td><td>Mobile separation unit; methane-eating microbes</td><td>R&amp;D, pilot scale; no public output</td><td>DARPA</td></tr>
+<tr><td>REEgen, Cornell spinout (NY)</td><td>Rare earths from spent catalysts, coal ash, e-waste</td><td>First sales mid-2026; first commercial unit end-2026; up to $5M a year in product</td><td>NSF $1.1M; FuzeHub $150K; NYSTAR $200K</td></tr>
+<tr><td>Barstow Lab, Cornell (NY)</td><td>Extraction and single-element separation in one system</td><td>Bench to early pilot; science behind REEgen</td><td>ARPA-E; NSF ($2M)</td></tr></tbody></table>
+<h3>Context: important U.S. supply, but not biomining</h3>
+<table class="t stack"><thead><tr><th>Project</th><th>What it does</th><th>Stage and scale</th><th>Funding</th></tr></thead><tbody>
+<tr><td>Eagle Mine, Talon Metals (MI)</td><td>Conventional nickel mine with some cobalt</td><td>Operating; ~194,000 tons nickel since 2014, ~10,000 a year; ~300 tons cobalt a year</td><td>DOE $114.85M; DOD $20.61M</td></tr>
+<tr><td>Tamarack, Talon Metals (MN)</td><td>Nickel-copper discovery</td><td>Awaiting permits</td><td>DOD $20.61M</td></tr>
+<tr><td>Mountain Pass, MP Materials (CA)</td><td>Conventional rare-earth mine, expanding processing</td><td>Operating; 45,455 tons concentrate in 2024; much still separated in China</td><td>DOD partnership (Jul 2025)</td></tr>
+<tr><td>USA Rare Earth (OK)</td><td>Chemical (ion-exchange) separation</td><td>Pilot</td><td>DOE CMEI grant</td></tr>
+<tr><td>Nyrstar Clarksville (TN)</td><td>Germanium and gallium from zinc smelting</td><td>Expansion under consideration; could meet ~80% of U.S. demand</td><td>None confirmed</td></tr></tbody></table>
+<p class="src">Sources: Talon Metals (Dec 2025); MP Materials Q3 2025 10-Q; DARPA EMBER; LLNL; REEgen (FuzeHub); Argonne; INL; Barstow Lab; CSIS</p>
+</details>
+</section>
+
+<section class="ch" id="how-much">
+<p class="num">3</p>
+<h2>How much difference could it make?</h2>
+<p>The test that matters is whether biomining pushes China’s share of production of a certain resource below half, i.e., the point at which China no longer controls most of the supply. Three funding levels were tested. Switch between them:</p>
+<div class="seg" role="group" aria-label="Funding level">
+<button type="button" data-k="0" aria-pressed="false">Today’s projects</button>
+<button type="button" data-k="1" aria-pressed="false">Moderate funding</button>
+<button type="button" data-k="2" aria-pressed="true">One full commercial plant</button>
+</div>
+<p class="small" id="cdesc"></p>
+<div class="cfig" id="cfig" aria-live="polite"></div>
+<p id="cnote"></p>
+<div class="call"><p><b>Why nickel is measured differently.</b> One plant would cut U.S. nickel imports by about 30%, the largest change for any mineral. But the U.S. does not rely on China for nickel: its imports come mainly from Canada, Norway and Australia. So the reduction adds domestic supply and variety, not protection from Beijing, and there is no China share to push below 50%.</p></div>
+<p class="src">China’s share is the step it controls for each mineral: refining for cobalt, separation for rare earths, production for gallium and germanium. Sources: USGS MCS 2026; compendium scenario analysis.</p>
+<details><summary>What if China cut off exports tomorrow?</summary>
+<table class="t stack"><thead><tr><th>Mineral</th><th>How hard the cut-off hits</th><th>How much a pre-built biomining plant would soften it</th></tr></thead><tbody>
+<tr><td>Gallium</td><td>Severe</td><td>Not at all: no biomining route beyond early research</td></tr>
+<tr><td>Germanium</td><td>Severe</td><td>Not at all: no biomining route beyond early research</td></tr>
+<tr><td>Rare earths</td><td>Deep, at the separation step</td><td>Barely: separation stays far below usable volume</td></tr>
+<tr><td>Cobalt</td><td>Moderate</td><td>Somewhat: a domestic stream shortens recovery, but exposure stays high</td></tr>
+<tr><td>Nickel</td><td>Shallow: China was never the main supplier</td><td>Not needed</td></tr></tbody></table>
+<p>The three minerals where a cut-off would hurt most are the three biomining cannot help. And a plant only helps if it is already running when the shock hits; none is. Until then, stockpiles and allied suppliers carry the load.</p>
+</details>
+<details><summary>How these numbers were built, and their limits</summary>
+<p>Figures compare domestic output to U.S. consumption, counting only output up to the step that actually limits each mineral (extraction for nickel and cobalt; separation for the rest). Eagle Mine is excluded because it is conventional mining. The estimates assume domestic material is as good as imports, ignore the years needed to build and ramp a plant, leave out cost, and hold demand flat, even though AI-driven chip demand is pushing gallium and germanium use up.</p>
+<p class="src">Sources: USGS Open-File Report 2025-1047; Nassar &amp; Fortier (2021); Terrafame disclosures; Roberto &amp; Schippers (2022); SynBREE Phase 3 statement of work</p>
+</details>
+</section>
+
+<section class="ch" id="policy">
+<p class="num">4</p>
+<h2>What should policymakers do?</h2>
+<p>Treat biomining as one tool among several, aimed at specific minerals, not as a critical-minerals strategy in itself. Each tool is best at something different:</p>
+<table class="t stack"><thead><tr><th>Tool</th><th>How fast</th><th>What it’s good for</th><th>Key facts</th></tr></thead><tbody>
+<tr><td>Stockpiles</td><td>Immediate once stocked</td><td>Riding out a shock (gallium, germanium). Buys time, not independence.</td><td>Congress authorized $1.0B (FY23) but provided $93.5M; germanium buys ~$15–25M a year</td></tr>
+<tr><td>Allied sourcing</td><td>0–3 years from existing mines; ~16 for new ones</td><td>Near-term rare earths; some germanium and gallium. Still foreign supply.</td><td>$8.5B U.S.–Australia deal (Oct 2025); Canada’s Teck supplies 25% of U.S. germanium</td></tr>
+<tr><td>Conventional processing and recycling</td><td>Medium</td><td>By-product gallium and germanium; rare earths from magnets and e-waste</td><td>Recycling can recover 90–98% but often costs more than the metal; global rare-earth recycling ~1%</td></tr>
+<tr><td>Substitution</td><td>Long</td><td>Partly for rare-earth magnets</td><td>No drop-in substitute for compound semiconductors</td></tr>
+<tr><td>Biomining</td><td>Slowest: 2028–2040+</td><td>The only option that is domestic and skips Chinese processing (cobalt now, rare earths later). Also reaches e-waste and coal ash.</td><td>Thinly funded: one key DARPA award is $4.6M, against $52.7B for chips under the CHIPS Act</td></tr></tbody></table>
+<div class="cards">
+<div class="go"><b>Cobalt (and nickel with it): build one plant</b>Fund permitting and construction of one commercial bioleaching facility. Aim its cobalt at the refining chokepoint. Count its nickel as supply diversity, not protection from China.</div>
+<div class="bet"><b>Rare earths: fund as a long-term bet</b>Sustain DARPA EMBER and DOE research. Track separation purity, the real bottleneck. Cover the next decade with allied supply and recycling.</div>
+<div><b>Gallium and germanium: use other tools</b>Stockpile. Expand by-product recovery at zinc smelters such as Nyrstar Clarksville. Lean on allied producers, especially Canada.</div>
+</div>
+<details><summary>It depends on what you are trying to fix</summary>
+<table class="t stack"><thead><tr><th>Goal</th><th>Fastest tool</th><th>Biomining’s part</th></tr></thead><tbody>
+<tr><td>Import less from China over time</td><td>New domestic production</td><td>Slow and small: about 10% of nickel and 2% of cobalt imports with today’s pipeline at its most ambitious</td></tr>
+<tr><td>Recover quickly from a cut-off</td><td>Stockpiles (weeks), allied licenses (months)</td><td>Little, unless a plant is already running. In 2023, Germany, Japan and South Korea got gallium flowing again within 2–3 months; the U.S. took much longer. Project Vault (Feb 2026), a new civilian reserve, adds $10B in Ex-Im lending and ~$2B private capital.</td></tr>
+<tr><td>Weaken China’s ability to coerce</td><td>Big, visible projects</td><td>Too small today. When DoD took a 15% stake in MP Materials ($400M, July 2025), Beijing added the firm to its restricted-entity lists.</td></tr></tbody></table>
+</details>
+<details><summary>Has technology broken a supply dependency before?</summary>
+<p>Yes, three times. Haber-Bosch let Germany make nitrogen from air, ending reliance on Chilean nitrate (about half of world supply) by 1918. Synthetic rubber output went from 3,721 tons in 1942 to 756,042 tons in 1945 after Japan cut off Southeast Asian supply. Fracking cut U.S. net oil imports from 60% of consumption (2008) to under 3% (2019). Biomining is well short of any of these.</p>
+<p><b>The warning is solar.</b> Bell Labs invented the practical solar cell in 1954; by 2024 China held over 80% of world panel manufacturing. U.S. biomining leadership today sits in labs and pilots. China already runs industrial bioleaching for copper and uranium. Whoever builds the plants wins.</p>
+</details>
+<div class="answer">
+<p><b>Bottom line: biomining is not a solution to U.S. dependence on China for chip minerals, but it is a targeted tool worth funding for one mineral now and one later.</b></p>
+<ul>
+<li><b>Cobalt is the only near-term payoff.</b> One commercial plant would make cobalt that is already refined, skipping China. Even so, China’s share would fall only from about 91% to 87%.</li>
+<li><b>Rare earths are the long-term prize.</b> Biological separation targets exactly the step China dominates, but it is a decade or more from usable scale.</li>
+<li><b>Everything else depends on other tools.</b> For gallium and germanium, and for riding out a cut-off in the next several years, the U.S. has to rely on stockpiles, allied suppliers and conventional recovery.</li>
+<li><b>Even the cobalt gain is conditional.</b> It only happens if one plant is actually built, the U.S. turns its research lead into operating capacity before China does, and funding targets specific minerals rather than “biomining” in general.</li>
+</ul>
+</div>
+</section>
+<footer class="small">Adapted for a general audience from the Summer 2026 BTPI biomining compendium by Siva Selvam; the full analysis is organized as seven research questions (Q1–Q7). Figures as reported there; sources listed in each section.</footer>
+</div>
+
+<script>
+{
+const M=[
+{id:'co',n:'Cobalt',g:[['p','Yes','Commercial for ore; pilot stage for battery scrap'],['p','Yes, narrowly','One plant would replace ~4% of U.S. imports'],['p','Yes, slightly','It comes out already refined, skipping China: China’s share falls from 91% to 87%']],role:'Near-term niche',out:'Fills a near-term niche, but does not significantly reduce reliance on China',win:1,
+ d:['One full plant: ~600 tons a year against ~14,000 tons of imports (~4%).','Exposure to Chinese refining falls from about 91% to about 87%. Small, but the only real reduction in reliance on China found for any mineral.','Today: no U.S. bioleaching plant. Eagle Mine makes ~300 tons a year by conventional mining.','Timeline: roughly 2030–2035.']},
+{id:'ni',n:'Nickel',g:[['p','Yes','Proven at commercial scale (Terrafame, Finland)'],['p','Yes','One plant would replace ~30% of U.S. imports'],['s','No','U.S. nickel imports come mainly from Canada, Norway and Australia, not China']],role:'Supply diversity, not China protection',out:'Diversifies U.S. supply, but nickel isn’t a China supply problem in the first place',
+ d:['One full plant: ~30,000 tons a year against ~100,000 tons of imports (~30%).','The world’s supply is dominated by Indonesia, not China, so replacing imports adds variety rather than protection from Beijing.','The science is ready; the gap is permits and building the plant. Comes from the same plant as cobalt.','Timeline: roughly 2028–2033.']},
+{id:'ree',n:'Rare earths',g:[['p','Yes, at an early stage','Works in the lab and in pilots, not yet commercially'],['s','No','Pilots make grams a week; under 100 kg a year even scaled 100×'],['x','Not yet','If it ever scales, it would target China’s separation step (~90%)']],role:'Long-term R&D',out:'Could target China’s separation step in the long run, but needs years of research first',
+ d:['Best lab purity is 88%; chips and magnets need 99.99% or better.','The U.S. mines 51,000 tons but under 1% is processed biologically; much ore still goes to China for separation.','Main efforts: DARPA EMBER, REEgen and Cornell’s Barstow Lab.','Timeline: 2033–2040 or later.']},
+{id:'ga',n:'Gallium',g:[['s','Not to a significant degree','Only in ongoing, early-stage research: lab tests on coal ash, bauxite residue (red mud) and gallium-bearing ore'],['x','—',''],['x','—','']],role:'Use other strategies',out:'Does not reduce reliance on China; stockpiles, allied supply and by-product recovery have to do the work',
+ d:['100% imported; no U.S. primary production since 1987. China makes ~99% of the world’s supply.','Recovered commercially only as a by-product of aluminum and zinc processing. Biological extraction is at the research stage: university lab work on bauxite residue (University of Queensland) and coal ash, and a company-reported lab study on a gallium-bearing deposit in Ontario.','Options: stockpiles, by-product recovery (Nyrstar in Tennessee; Sheep Creek in Montana), allied supply.']},
+{id:'ge',n:'Germanium',g:[['s','Not to a significant degree','Only in a few early lab studies, on coal ash and lead-zinc production waste'],['x','—',''],['x','—','']],role:'Use other strategies',out:'Does not reduce reliance on China; stockpiles, allied supply and by-product recovery have to do the work',
+ d:['More than 50% imported; China banned exports in Dec 2024 and prices rose from $3,150 to $5,380 per kg in 2025.','Found at parts per million in zinc ore and coal ash, and only worth recovering once smelters or power plants concentrate it into their waste. A few lab studies have extracted it biologically from that waste; none has gone further.','Options: stockpiles, by-product recovery, Canada (Teck supplies 25% of U.S. imports).']}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=['Can biomining extract this resource?','Can it produce real volume?','Does that volume replace Chinese supply?'];
+const gates=document.getElementById('gates'),panel=document.getElementById('panel');
+gates.innerHTML=`<div class="gh" role="columnheader">Mineral</div>`+G.map(h=>`<div class="gh" role="columnheader">${esc(h)}</div>`).join('')+`<div class="gh" role="columnheader">Outcome</div>`+
+M.map(m=>`<div class="gm" data-id="${m.id}" role="rowheader"><button type="button" aria-controls="panel">${esc(m.n)}</button></div>`+m.g.map((c,i)=>`<div class="gc ${c[0]}" role="cell" data-l="${esc(G[i])}"><b>${esc(c[1])}</b>${esc(c[2])}</div>`).join('')+`<div class="go${m.win?' win':''}" role="cell" data-l="Outcome">${esc(m.out||m.role)}</div>`).join('');
+function show(id){
+ const m=M.find(x=>x.id===id)||M[0];
+ for(const g of gates.querySelectorAll('.gm'))g.classList.toggle('on',g.dataset.id===m.id);
+ panel.innerHTML=`<h3>${esc(m.n)}: ${esc(m.role.charAt(0).toLowerCase()+m.role.slice(1))}</h3><ul>${m.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ try{localStorage.setItem('bm-mineral2',m.id)}catch(e){}
+}
+gates.addEventListener('click',e=>{const b=e.target.closest('.gm button');if(b)show(b.parentElement.dataset.id)});
+let start='co';try{start=localStorage.getItem('bm-mineral2')||'co'}catch(e){}
+show(start);
+const L=[['Today’s projects','No U.S. biomining plant exists; projects stay at their current pilot and lab stage.'],['Moderate funding','Pilots reach their next milestone, but no new plant is built and no permits are resolved.'],['One full commercial plant','One bioleaching plant the size of Finland’s Terrafame mine (~30,000 tons of nickel and ~600 tons of cobalt a year), plus rare-earth separation scaled 100× past its pilot target.']];
+const C=[{n:'Gallium',lab:'China makes ~99% of the world’s gallium',v:[99,99,99],why:'No biomining route beyond early research, at any funding level'},
+{n:'Cobalt',lab:'China refines ~91% of the world’s cobalt',v:[91,91,87],why:'A U.S. plant’s cobalt comes out already refined, skipping China'},
+{n:'Rare earths',lab:'China does ~90% of rare-earth separation',v:[90,90,90],why:'Even scaled 100×, separation makes under 100 kg a year'},
+{n:'Germanium',lab:'China is the leading producer, ~60%',v:[60,60,60],why:'No biomining route beyond early research, at any funding level'}];
+const cfig=document.getElementById('cfig'),cdesc=document.getElementById('cdesc'),cnote=document.getElementById('cnote'),seg=document.querySelector('.seg');
+cfig.innerHTML=`<div class="chead"><span></span><div><p>50% line: below it, China no longer controls most supply</p></div></div>`+C.map((c,i)=>`<div class="crow"><b>${esc(c.n)}</b><div><div class="ctrack"><div class="cfill" id="cf${i}"></div><div class="cgone" id="cg${i}"></div><div class="half"></div></div><div class="clab" id="cl${i}"></div></div></div>`).join('')+`<div class="cscale"><span></span><div><span>0%</span><span>China’s share of supply</span><span>100%</span></div></div><p class="nihead">Nickel, shown on a different measure: share of U.S. nickel imports replaced by domestic output</p><div class="crow"><b>Nickel</b><div><div class="ctrack"><div class="nifill" id="nif"></div></div><div class="clab" id="nil"></div></div></div><div class="cscale"><span></span><div><span>0%</span><span>U.S. nickel imports replaced</span><span>100%</span></div></div>`;
+const NI=[0,0,30];
+function level(k){
+ for(const b of seg.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==k);
+ cdesc.textContent=L[k][1];
+ C.forEach((c,i)=>{const v=c.v[k],d=c.v[0]-v;
+  document.getElementById('cf'+i).style.width=v+'%';
+  const g=document.getElementById('cg'+i);g.style.left=v+'%';g.style.width=d+'%';
+  document.getElementById('cl'+i).innerHTML=`<b>${v}%</b> · ${esc(c.lab)}${d>0?` · <b>down ${d} points</b>: ${esc(c.why)}`:(k==2?` · ${esc(c.why)}`:'')}`;});
+ document.getElementById('nif').style.width=NI[k]+'%';
+ document.getElementById('nil').innerHTML=NI[k]?`<b>${NI[k]}% of U.S. nickel imports replaced</b> · about 30,000 of ~100,000 tons a year`:'<b>0% of U.S. nickel imports replaced</b> · no commercial plant yet';
+ cnote.innerHTML=k<2?'<b>Nothing moves.</b> No pilot crosses into commercial production, so China’s share is unchanged for every mineral and no nickel imports are replaced.':'<b>Only cobalt moves, and only from about 91% to about 87%.</b> Every mineral stays far above the 50% line, so China keeps control of most supply in every case. Nickel imports drop by about 30%, but that supply wasn’t coming from China.';
+}
+seg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)level(+b.dataset.k)});
+level(2);
+}
+</script>
+<script>
+{
+if(document.documentElement.classList.contains('embedded')){
+ const post=m=>{try{parent.postMessage(m,'*')}catch(e){}};
+ const send=()=>post({bmHeight:Math.ceil(document.documentElement.scrollHeight)});
+ const rz=new ResizeObserver(send);rz.observe(document.body);
+ window.addEventListener('load',send);
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();post({bmScrollTo:Math.round(t.getBoundingClientRect().top+window.scrollY)})});
+}
+}
+</script>
+</body>
+</html>
