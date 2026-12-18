@@ -147,7 +147,7 @@ eleventyComputed:
     <article>
       {% if post.data.image %}<a class="article-thumb" href="{{ post.url | url }}"><img alt="{{ post.data.imageAlt }}" src="{{ post.data.image | url }}"></a>
       {% else %}<a class="article-thumb is-placeholder" href="{{ post.url | url }}" aria-hidden="true"><span>{{ post.data.category }}</span></a>{% endif %}
-      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate }}</time>
+      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate(post.data.dateText) }}</time>
       <p class="article-tag">{{ post.data.category }}</p>
       <h3><a href="{{ post.url | url }}">{{ post.data.title }}</a></h3>
       <p>{{ post.data.summary }}</p>
@@ -170,7 +170,7 @@ eleventyComputed:
       {%- set away = ' target="_blank" rel="noopener"' if post.data.externalUrl else "" %}
       {% if post.data.image %}<a class="article-thumb" href="{{ href }}"{{ away | safe }}><img alt="{{ post.data.imageAlt }}" src="{{ post.data.image | url }}"></a>
       {% else %}<a class="article-thumb is-placeholder" href="{{ href }}"{{ away | safe }} aria-hidden="true"><span>{{ post.data.category }}</span></a>{% endif %}
-      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate }}</time>
+      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate(post.data.dateText) }}</time>
       <p class="article-tag">{{ post.data.category }}{% if post.data.sourceName %} &middot; {{ post.data.sourceName }}{% endif %}</p>
       <h3><a href="{{ href }}"{{ away | safe }}>{{ post.data.title }}</a></h3>
       <p>{{ post.data.summary }}</p>

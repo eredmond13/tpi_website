@@ -16,7 +16,7 @@ permalink: /signals.html
   <h1>Signals</h1>
   <div class="sig-mast-r">
     <p>Current events analysis across the institute's research hubs.</p>
-    <p class="sig-mast-meta">Published weekly{% if signals.length %} &middot; {{ signals[0].data.date | readableDate }}{% endif %}</p>
+    <p class="sig-mast-meta">Published weekly{% if signals.length %} &middot; {{ signals[0].data.date | readableDate(signals[0].data.dateText) }}{% endif %}</p>
   </div>
 </section>
 
@@ -26,7 +26,7 @@ permalink: /signals.html
     is new. A column is marked in the list below rather than by position. -#}
 <article class="sig-lead">
   <div class="sig-lead-body">
-    <p class="sig-by">{% if lead.data.format == "column" %}<em>Column</em> &middot; {% endif %}{% if lead.data.author %}{{ lead.data.author }}{% if lead.data.authorRole %}, {{ lead.data.authorRole }}{% endif %} &middot; {% endif %}<time datetime="{{ lead.data.date | isoDate }}">{{ lead.data.date | readableDate }}</time></p>
+    <p class="sig-by">{% if lead.data.format == "column" %}<em>Column</em> &middot; {% endif %}{% if lead.data.author %}{{ lead.data.author }}{% if lead.data.authorRole %}, {{ lead.data.authorRole }}{% endif %} &middot; {% endif %}<time datetime="{{ lead.data.date | isoDate }}">{{ lead.data.date | readableDate(lead.data.dateText) }}</time></p>
     <h2><a href="{{ lead.url | url }}">{{ lead.data.title }}</a></h2>
     <p class="sig-lead-dek">{{ lead.data.summary }}</p>
     <p class="sig-read"><a href="{{ lead.url | url }}">Read {% if lead.data.format == "column" %}the column{% else %}the piece{% endif %}</a></p>
@@ -45,7 +45,7 @@ permalink: /signals.html
     {% if post.data.image %}<a class="sig-media" href="{{ post.url | url }}"><img alt="{{ post.data.imageAlt }}" src="{{ post.data.image | url }}"></a>
     {% else %}<a class="sig-media is-placeholder" href="{{ post.url | url }}" aria-hidden="true"><span>Signals</span></a>{% endif %}
     <div class="sig-body">
-      <p class="sig-by">{% if post.data.format == "column" %}<em>Column</em> &middot; {% endif %}{% if post.data.author %}{{ post.data.author }}{% if post.data.authorRole %}, {{ post.data.authorRole }}{% endif %} &middot; {% endif %}<time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate }}</time></p>
+      <p class="sig-by">{% if post.data.format == "column" %}<em>Column</em> &middot; {% endif %}{% if post.data.author %}{{ post.data.author }}{% if post.data.authorRole %}, {{ post.data.authorRole }}{% endif %} &middot; {% endif %}<time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate(post.data.dateText) }}</time></p>
       <h2><a href="{{ post.url | url }}">{{ post.data.title }}</a></h2>
       <p>{{ post.data.summary }}</p>
     </div>

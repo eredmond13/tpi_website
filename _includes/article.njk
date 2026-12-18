@@ -8,7 +8,7 @@ layout: base.njk
 
   <p class="article-credits">
     {%- if author %}By {% if authorSlug %}<a href="{{ "/people.html" | url }}#{{ authorSlug }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% if authorRole %}, <span class="author-role">{{ authorRole }}</span>{% endif %} &middot; {% endif %}
-    <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+    <time datetime="{{ date | isoDate }}">{{ date | readableDate(dateText) }}</time>
   </p>
 
   {#- hideFeatureImage: true skips the image at the top of the page; the image still shows as the thumbnail in lists. #}
