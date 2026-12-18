@@ -8,7 +8,13 @@ image: /pictures/publications/biomining-chip-minerals-explorer.jpg
 imageAlt: A chart asking three questions of cobalt, nickel, rare earths, gallium and germanium, with cobalt the only mineral answering yes to all three
 hubs: ["critical-infrastructure"]
 hideFeatureImage: true
+pdf: /files/biomining-explorer/biomining-compendium.pdf
+pdfTitle: "Compendium of Summer 2026 Biomining Work"
+pdfPages: 47
+pdfSize: 0.8 MB
 ---
+
+<p><a href="{{ '/files/biomining-explorer/biomining-compendium.pdf' | url }}" target="_blank" rel="noopener">Read the full compendium (PDF)</a></p>
 
 Can biomining, the use of microbes to extract metals, reduce U.S. reliance on China for the minerals
 that go into chips? This interactive explorer works through the answer for five of them: cobalt,
