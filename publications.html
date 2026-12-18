@@ -50,7 +50,7 @@ annualReports: ["tpi-annual-report-2024-25", "tpi-annual-report-2023-24", "tech-
     <h2><a href="{{ post.url | url }}">{{ post.data.title }}</a></h2>
     <p>{{ post.data.summary }}</p>
     <dl class="metadata inline">
-      <div><dt>Published</dt><dd>{{ post.data.date | readableDate }}</dd></div>
+      <div><dt>Published</dt><dd>{{ post.data.date | readableDate(post.data.dateText) }}</dd></div>
       {% if post.data.author %}<div><dt>Authors</dt><dd>{{ post.data.author }}</dd></div>{% endif %}
       {% if post.data.pdfPages %}<div><dt>Length</dt><dd>{{ post.data.pdfPages }} pages</dd></div>{% endif %}
     </dl>
@@ -75,7 +75,7 @@ annualReports: ["tpi-annual-report-2024-25", "tpi-annual-report-2023-24", "tech-
     <article data-group="signals">
       {% if post.data.image %}<a class="article-thumb" href="{{ post.url | url }}"><img alt="{{ post.data.imageAlt }}" src="{{ post.data.image | url }}"></a>
       {% else %}<a class="article-thumb is-placeholder" href="{{ post.url | url }}" aria-hidden="true"><span>Signals</span></a>{% endif %}
-      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate }}</time>
+      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate(post.data.dateText) }}</time>
       <p class="article-tag">{% if post.data.format == "column" %}Column{% else %}Note{% endif %}{% if post.data.author %} &middot; {{ post.data.author }}{% endif %}</p>
       <h3><a href="{{ post.url | url }}">{{ post.data.title }}</a></h3>
       <p>{{ post.data.summary }}</p>
@@ -99,7 +99,7 @@ annualReports: ["tpi-annual-report-2024-25", "tpi-annual-report-2023-24", "tech-
     <article data-group="annual">
       {% if post.data.image %}<a class="article-thumb" href="{{ post.url | url }}"><img alt="{{ post.data.imageAlt }}" src="{{ post.data.image | url }}"></a>
       {% else %}<a class="article-thumb is-placeholder" href="{{ post.url | url }}" aria-hidden="true"><span>Report</span></a>{% endif %}
-      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate }}</time>
+      <time datetime="{{ post.data.date | isoDate }}">{{ post.data.date | readableDate(post.data.dateText) }}</time>
       <h3><a href="{{ post.url | url }}">{{ post.data.title }}</a></h3>
       <p>{{ post.data.summary }}</p>
       <p class="link-row">

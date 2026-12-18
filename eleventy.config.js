@@ -34,8 +34,10 @@ export default function (cfg) {
 
   cfg.addFilter("limit", (a, n) => a.slice(0, n));
 
-  cfg.addFilter("readableDate", (d) =>
-    new Date(d).toLocaleDateString("en-US",
+  // An article can set dateText (e.g. "November 2026") to show in place of the full date;
+  // the date field still decides the order.
+  cfg.addFilter("readableDate", (d, dateText) =>
+    dateText || new Date(d).toLocaleDateString("en-US",
       { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
 
   cfg.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
